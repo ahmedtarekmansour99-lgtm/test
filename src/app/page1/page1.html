@@ -1,0 +1,168 @@
+
+<div class="text-center grid-container">
+  <div class="part-one">
+    <h3>phone x9d</h3>
+    <div class="card" style="width: 27rem;">
+  <img  src="https://cdn.shortpixel.ai/spai/q_glossy+ret_img+to_webp/mobizil.com/wp-content/uploads/2025/09/x9d-design.jpg" class="card-img-top" alt="...">
+  <div class="card-body">
+    <p class="text-center">title</p>
+    <p class="card-text">Lorem ipsum dolor sit amet consectetur adipisicing elit. Nam voluptatem sequi quia.</p>
+  </div>
+</div>
+  </div>
+
+  <div class="part-two">
+    <h3>  الثاني</h3>
+<div  class= "text-center card" style="width: 27rem;">
+  <img src="https://is1-ssl.mzstatic.com/image/thumb/Purple126/v4/61/af/e6/61afe6d5-cfd2-1425-29af-8eee41cd21da/AppIcon-1x_U007emarketing-7-0-85-220.png/1200x630bb.png" class="card-img-top" alt="...">
+  <div class="card-body">
+    <p class="text-center">title</p>
+    <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card’s content.</p>
+  </div>
+</div>
+  </div>
+
+  <div class="part-three">
+    <h3>الجزء الثالث</h3>
+<div  class= "card" style="width: 27rem;">
+  <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRmbIDq8FmgZ5eoHOhLWHBzOIeKKdEqYbh-OQ&s" class="card-img-top" alt="...">
+  <div class="card-body">
+    <p class="text-center">title</p>
+    <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card’s content.</p>
+  </div>
+</div>  </div>
+</div>
+
+<nav aria-label="Page navigation example">
+  <ul class="pagination">
+    <ng-container *ngFor="let img of imgs; let i = index">
+      <li  class="page-item" [ngClass]="{active: i===currentPage}">
+        <a (click)="currentPage=i" class="page-link">{{i+1}}</a>
+      </li>
+    </ng-container>
+    <li class="page-item"><a class="page-link" (click)="currentPage=currentPage+1">next</a></li>
+  </ul>
+</nav>
+
+
+
+<div>
+<h5>{{imgs[currentPage].title}}</h5>
+<img [src]="imgs[currentPage].url" alt="">
+</div>
+
+
+
+
+
+
+
+
+<a routerLink="/service">service</a>
+<hr>
+
+
+<div class="container">
+  <h2>payment </h2>
+
+  <div class="row">
+
+    <div class="form-group col">
+
+    <label>payee name</label>
+    <input class="form-control" (input)="onchangename($event.target.value)">
+
+<div class="col">
+
+<label ><b>name</b></label>
+    <div>
+
+    <p>{{name |titlecase}}</p>
+
+
+    </div>
+
+</div>
+
+    </div>
+  </div>
+<!---->
+
+  <div class="row">
+
+    <div class="form-group col">
+
+    <label>payment date</label>
+    <input type="date" class="form-control" (input)="onchangedate($event.target.value)">
+
+<div class="col">
+
+<label ><b>the date</b></label>
+    <div>
+
+    <p>{{date | date:'MMMM d, y'}}</p>
+
+
+    </div>
+
+</div>
+
+    </div>
+  </div>
+
+
+<div class="row">
+
+    <div class="form-group col">
+
+    <label>payment amount</label>
+    <input type="number" value="" class="form-control" (input)="onamountchange($event.target.value) ">
+
+<div class="col">
+
+<label ><b>the amount</b></label>
+    <div>
+
+    <p>{{amount |currency:'EGY'}} </p>
+
+
+    </div>
+
+</div>
+
+    </div>
+  </div>
+
+
+<div class="row">
+
+    <div class="form-group col">
+
+    <label>converte mile to km </label>
+
+
+    <input type="number" value="" class="form-control" (input)="changetokilometr($event.target.value) ">
+
+<div class="col">
+
+<label ><b>kilometer</b></label>
+    <div *ngIf="+(tokilometer | converte :'km') > 10">
+
+    <p>{{tokilometer | converte:'km' | number:'1.3'}} </p>
+
+
+    </div>
+
+</div>
+
+    </div>
+  </div>
+
+
+</div>
+
+
+
+
+
+

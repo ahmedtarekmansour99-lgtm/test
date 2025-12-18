@@ -1,0 +1,373 @@
+
+/* تنسيق الحاوية الرئيسية */
+.continue-learning-section {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    padding: 20px;
+    background-color: #fcfcfc;
+}
+/* تنسيق التبويب النشط */
+.tabs-navigation .active {
+    color: #000;
+    border-bottom: 2px solid #000;
+    font-weight: bold;
+    transition: all 0.3s ease; /* حركة ناعمة للخط */
+}
+
+/* تنسيق للمحتوى الجديد عند التبديل */
+.tab-content-placeholder {
+    padding: 40px;
+    text-align: center;
+    background-color: #f9f9f9;
+    border-radius: 8px;
+    margin-top: 20px;
+    border: 1px dashed #ccc;
+    color: #666;
+}
+/* 1. قائمة التبويبات */
+.tabs-navigation {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 10px;
+}
+
+.tabs-navigation button {
+    background: none;
+    border: none;
+    padding: 10px 0;
+    cursor: pointer;
+    color: #555;
+    font-weight: 500;
+    font-size: 14px;
+    border-bottom: 2px solid transparent;
+}
+
+.tabs-navigation .active {
+    color: #000;
+    border-bottom: 2px solid #000; /* الخط الأسود تحت التبويب النشط */
+    font-weight: bold;
+}
+
+/* 2. قسم العناوين */
+.header-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 20px;
+    margin-bottom: 15px;
+}
+.view-all {
+    text-decoration: none;
+    color: #333;
+    font-size: 0.9rem;
+}
+
+/* 3. حاوية الكروت (أهم جزء للسكرول) */
+/* حاوية نسبية عشان الأزرار تكون جواها */
+.scroll-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+/* تعديل الـ container عشان نخفي السكرول بار الأصلي */
+.cards-container {
+  display: flex;
+  overflow-x: auto;
+  scroll-behavior: smooth; /* حركة ناعمة */
+  gap: 20px;
+  padding: 10px 5px; /* مساحة بسيطة للظل */
+
+  /* إخفاء شريط التمرير الافتراضي */
+  scrollbar-width: none; /* Firefox */
+}
+.cards-container::-webkit-scrollbar {
+  display: none; /* Chrome, Safari */
+}
+
+/* تنسيق الأزرار العام */
+.nav-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background-color: white;
+  border: 1px solid #ddd;
+  border-radius: 50%; /* عشان يكون مدور */
+  width: 40px;
+  height: 40px;
+  cursor: pointer;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+  z-index: 10; /* عشان يظهر فوق الكروت */
+  font-size: 18px;
+  color: #333;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+}
+
+.nav-btn:hover {
+  background-color: #f0f0f0;
+  box-shadow: 0 6px 8px rgba(0,0,0,0.15);
+}
+
+/* مكان زر اليسار */
+.prev-btn {
+  left: -15px; /* يخرج برة شوية ناحية الشمال */
+}
+
+/* مكان زر اليمين */
+.next-btn {
+  right: -15px; /* يخرج برة شوية ناحية اليمين */
+}
+/* إخفاء شريط التمرير (شكلياً) */
+.cards-container::-webkit-scrollbar {
+    height: 10px;
+}
+.cards-container::-webkit-scrollbar-thumb {
+    background-color: #ccc;
+    border-radius: 4px;
+}
+
+/* 4. تصميم الكارت نفسه */
+.card {
+    min-width: 280px; /* عرض ثابت لكل بطاقة */
+    max-width: 280px;
+    background-color: #fff;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    flex-shrink: 0; /* مهم: لمنع البطاقات من الانكماش */
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 320px;
+}
+
+.card:hover {
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    border-color: #d0d0d0;
+}
+
+.card-header-icon {
+    font-size: 0.8rem;
+    color: #666;
+    margin-bottom: 10px;
+}
+
+.card h3 {
+    font-size: 1rem;
+    margin: 0 0 15px 0;
+    line-height: 1.4;
+    color: #222;
+    flex-grow: 1; /* عشان العنوان ياخد مساحته */
+}
+
+/* البادجات الملونة */
+.badges-row {
+    display: flex;
+    gap: 5px;
+    margin-bottom: 15px;
+}
+.badge {
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 0.7rem;
+    font-weight: bold;
+    color: white;
+}
+.learning-path {
+    background-color: #8E44AD; /* لون بنفسجي */
+}
+.certification {
+    background-color: #4CAF50; /* لون أخضر */
+}
+.course {
+    background-color: #007bff; /* لون أزرق */
+}
+
+/* المعلومات (الوقت والصيغة) */
+.progress-info {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 15px;
+    font-size: 0.75rem;
+    color: #666;
+}
+.info-item label {
+    display: block;
+    font-size: 0.65rem;
+    color: #999;
+}
+
+.status-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid #eee;
+    padding-top: 10px;
+}
+.status-indicator {
+    font-size: 0.8rem;
+    font-weight: bold;
+    color: #4CAF50;
+}
+.favorite-btn {
+    background: none;
+    border: none;
+    font-size: 1.2rem;
+    cursor: pointer;
+    color: #888;
+}
+
+
+/*cards end*/
+
+
+.search-box-container {
+  /* مهم جداً لجعل القائمة المنسدلة تظهر بموضع نسبي لهذا العنصر */
+  position: relative;
+  width: 300px; /* أو أي عرض تريده */
+}
+
+.search-box-container input {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+.search-dropdown {
+  /* لجعل القائمة تطفو فوق المحتوى */
+  position: absolute;
+  top: 100%; /* تظهر أسفل حقل الإدخال مباشرة */
+  left: 0;
+  right: 0;
+
+  background-color: white;
+  border: 1px solid #ddd;
+  border-top: none;
+  border-radius: 0 0 4px 4px;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+  z-index: 1000; /* للتأكد من أنها تظهر فوق العناصر الأخرى */
+}
+
+.search-suggestion {
+  padding: 10px;
+  cursor: pointer; /* لإظهار مؤشر اليد عند المرور فوقه */
+  border-bottom: 1px solid #eee;
+}
+
+.search-suggestion:last-child {
+  border-bottom: none;
+}
+
+.search-suggestion:hover {
+  /* التظليل عند مرور الماوس (مؤشر التفاعل) */
+  background-color: #ebe2e2;
+}
+
+
+/* search in middle*/
+.center-page-container {
+  /* 1. اجعل الحاوية تملأ ارتفاع نافذة العرض بالكامل */
+  height: 8vh;
+  width: 100%;
+
+  /* 2. تفعيل Flexbox */
+  display: flex;
+
+  /* 3. توسيط المحتوى أفقيًا (Horizontal) */
+  justify-content: center;
+
+  /* 4. توسيط المحتوى رأسيًا (Vertical) */
+  /*align-items: center;*/
+}
+
+/* تنسيق شريط البحث نفسه (اختياري) */
+.search-box input {
+  padding: 15px;
+  width: 300px; /* مثال على عرض محدد */
+  font-size: 18px;
+  border: 2px solid #ccc;
+  border-radius: 50px; /* لإعطاء شكل حديث ومستدير */
+}
+
+/*scheduled exam css*/
+.scheduled-exams-section {
+    padding: 20px 0;
+}
+.scheduled-exams-section h2 {
+    margin-bottom: 20px;
+}
+
+.table-container {
+    overflow-x: auto; /* مهم لضمان استجابة الجدول في الشاشات الصغيرة */
+    background-color: #fff;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+    min-width: 700px; /* ضمان عدم انكماش الجدول */
+}
+
+table th, table td {
+    padding: 12px 15px;
+    text-align: left;
+    border-bottom: 1px solid #eee;
+}
+
+table th {
+    background-color: #f7f7f7;
+    font-weight: bold;
+    color: #333;
+}
+
+table tbody tr:hover {
+    background-color: #fafafa;
+}
+
+/* تنسيق شارات الحالة (Status Badges) */
+.status-badge {
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+/* ألوان محددة حسب الحالة */
+.scheduled {
+    background-color: #e6f7ff; /* أزرق فاتح */
+    color: #1890ff; /* أزرق غامق */
+}
+.pending {
+    background-color: #fffbe6; /* أصفر فاتح */
+    color: #faad14; /* أصفر برتقالي */
+}
+/* يمكنك إضافة .completed أو .cancelled بنفس الطريقة */
+
+/* تنسيق أزرار الإجراءات */
+.action-btn {
+    background: none;
+    border: 1px solid #ccc;
+    color: #333;
+    padding: 5px 10px;
+    margin-left: 5px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-size: 0.85rem;
+}
+.action-btn:hover {
+    background-color: #f0f0f0;
+}
+.cancel-btn {
+    border-color: #f5222d;
+    color: #f5222d;
+}
+.cancel-btn:hover {
+    background-color: #fff1f0;
+}

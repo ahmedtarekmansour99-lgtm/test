@@ -1,0 +1,72 @@
+<span>hello from get api</span>
+
+
+<div class="container">
+
+
+<table class="table table-bordered text-center">
+
+  <thead>
+    <tr>
+      <th>id</th>
+      <th>emailId</th>
+      <th>password</th>
+      <th>fullName</th>
+       <th>mobileNo</th>
+
+    </tr>
+
+  </thead>
+
+
+  <tbody>
+
+    @for (item of userlist; track $index) {
+    <tr>
+      <td>{{item.userId}}</td>
+      <td>{{item.emailId}}</td>
+      <td>{{item.password}}</td>
+      <td>{{item.fullName}}</td>
+      <td>{{item.mobileNo}}</td>
+
+    </tr>
+
+    }
+
+  </tbody>
+
+</table>
+</div>
+
+  //form//
+
+<div class="container">
+
+
+<input type="text" placeholder="enter your name" class="form-control" [formControl]="form1">
+<div class="valdatros">
+  @if (form1.getError('required')&& form1.touched && form1.dirty) {
+    <p class="text-danger">this input is required*</p>
+  }
+</div>
+
+<input type="text" placeholder="enter your name" class="form-control" [formControl]="form1">
+
+
+
+
+
+</div>
+
+<div>
+
+
+
+
+
+
+
+</div>
+
+
+

@@ -1,0 +1,25 @@
+
+<div class="center-page-container">
+
+
+<h1>typing challange</h1>
+
+
+<input type="text" [(ngModel)]="inputText"/>
+
+</div>
+<p>{{inputText}}</p>
+<hr>
+<div *ngFor="let people of peoples; let i = index">
+  {{ people | json }}
+</div>
+
+
+
+
+
+
+
+
+
+

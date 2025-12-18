@@ -1,0 +1,20 @@
+.grid-container {
+  /* 1. تفعيل نظام CSS Grid */
+  display: grid;
+
+  /* 2. تحديد عدد الأعمدة وأحجامها */
+  /* fr (Fractional Unit) تعني وحدة كسرية.
+     1fr 1fr 1fr يعني ثلاثة أعمدة، كل عمود يأخذ جزءًا متساويًا (ثلث العرض المتاح).
+  */
+  grid-template-columns: 1fr 1fr 1fr;
+
+  /* 3. يمكنك إضافة مسافة بين الأجزاء (اختياري) */
+  gap: 10px;
+}
+
+/* تنسيق بسيط للأجزاء لترى الحدود */
+.grid-container > div {
+  padding: 15px;
+  border: 1px solid #fafafc;
+  background-color: #f8f9fa;
+}

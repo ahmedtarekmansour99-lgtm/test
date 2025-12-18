@@ -1,0 +1,179 @@
+
+<div class="center-page-container">
+
+
+<div class="search-box-container text-center" >
+
+  <input class="text-center"
+    type="text"
+    [(ngModel)]="searchTerm"
+    (ngModelChange)="filterRoutes()"  placeholder="search here "
+  >
+
+  <div class="search-dropdown" *ngIf="filteredRoutes.length > 0">
+
+    <div
+      *ngFor="let route of filteredRoutes"
+      (click)="goToRoute(route.path)"
+      class="search-suggestion"
+    >
+      {{ route.name }}
+    </div>
+
+  </div>
+
+</div>
+
+
+</div>
+
+<div class="text-center"> <button class="btn btn-outline-primary " routerLink="/getapi"> to api</button>
+</div>
+
+
+
+
+
+ <hr> 
+
+<div class="continue-learning-section">
+  <h1>Continue Learning</h1>
+  <p>Continue where you left off.</p>
+<div class="tabs-navigation">
+    <button *ngFor="let tab of tabs"
+            class="tab-item"
+            [class.active]="activeTab === tab"
+            (click)="setActiveTab(tab)">
+      {{ tab }}
+    </button>
+  </div>
+
+<!--<div class="tabs-navigation">
+  <button
+  *ngFor="let tab of tabs"
+  class="tab-item"
+[class.active]="activeTab===tab"
+(click)="setActiveTab(tab)"
+ >{{tab}}</button>
+
+</div>-->
+
+
+
+  <hr>
+
+  <div [ngSwitch]="activeTab">
+
+    <div *ngSwitchCase="'In Progress'" class="in-progress-section">
+      <div class="header-row">
+        <h2>In Progress</h2>
+        <a href="#" class="view-all">View All</a>
+      </div>
+
+      <div class="scroll-wrapper">
+        <button class="nav-btn prev-btn" (click)="scrollLeft()">&#10094;</button>
+
+        <div class="cards-container" #cardsContainer>
+
+ <ng-container *ngFor="let item of inProgressItems">
+            <div class="card">
+                <div class="card-header-icon">
+                    <span class="icon">≡</span> {{ item.type }}
+                </div>
+
+                <h3>{{ item.title }}</h3>
+
+                <div class="badges-row">
+                    <span *ngFor="let badge of item.badges"
+                          class="badge"
+                          [ngClass]="{'learning-path': badge === 'Learning Path', 'certification': badge === 'Certification', 'course': badge === 'Course'}">
+                        {{ badge }}
+                    </span>
+                </div>
+
+                <div class="progress-info">
+                    <div class="info-item">
+                        <label>Duration</label>
+                        <span>{{ item.duration }}</span>
+                    </div>
+                    <div class="info-item">
+                        <label>Format</label>
+                        <span>{{ item.format }}</span>
+                    </div>
+                </div>
+
+                <div class="status-row">
+                    <span class="status-indicator">◑ In Progress</span>
+                    <button class="favorite-btn">♡</button>
+                </div>
+            </div>
+        </ng-container>
+        </div>
+
+        <button class="nav-btn next-btn" (click)="scrollRight()">&#10095;</button>
+      </div>
+    </div>
+
+      <div *ngSwitchCase="'My Scheduled Exams'" class="scheduled-exams-section">
+      <h2>📅 My Scheduled Exams</h2>
+
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>Exam Name</th>
+              <th>Certification</th>
+              <th>Date</th>
+              <th>Time</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let exam of scheduledExams">
+              <td>{{ exam.examName }}</td>
+              <td>{{ exam.certification }}</td>
+              <td>{{ exam.scheduledDate | date: 'mediumDate' }}</td>
+              <td>{{ exam.time }}</td>
+              <td>
+                <span class="status-badge" [ngClass]="exam.status.toLowerCase()">
+                  {{ exam.status }}
+                </span>
+              </td>
+              <td>
+                <button class="action-btn">Reschedule</button>
+                <button class="action-btn cancel-btn">Cancel</button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div *ngSwitchCase="'My Live Sessions'" class="tab-content-placeholder">
+      <h2>🎥 My Live Sessions</h2>
+      <p>Check back later for live sessions.</p>
+    </div>
+
+    <div *ngSwitchDefault class="tab-content-placeholder">
+      <h2>{{ activeTab }}</h2>
+      <p>Content for {{ activeTab }} is coming soon.</p>
+    </div>
+
+  </div>
+
+  <div class="subscriptions-section">
+    </div>
+
+  <hr>
+
+
+  <div class="subscriptions-section">
+    <h3>My Subscriptions</h3>
+    <p>📑 Learning subscriptions that you are entitled to.</p>
+  </div>
+</div>
+
+
+
+

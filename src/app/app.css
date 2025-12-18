@@ -1,0 +1,17 @@
+.active-link {
+  /* تظليل بلون خلفية فاتح */
+  background-color: #d8e1e8; /* لون مميز */
+  color: rgb(246, 238, 238); /* لون نص فاتح */
+  padding: 8px 15px; /* مساحة داخلية */
+  border-radius: 5px; /* حواف مستديرة */
+  font-weight: bold; /* خط سميك */
+}
+
+/* التنسيق الأساسي للروابط لضمان مظهره في البداية */
+nav a {
+  display: block;
+  padding: 8px 15px;
+  text-decoration: none;
+  color: #160b0b;
+  transition: background-color 0.3s; /* انتقال سلس */
+}
